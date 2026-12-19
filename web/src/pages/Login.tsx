@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { api, type Role, type Session } from "../api";
+import { api, DEMO, type Role, type Session } from "../api";
 import { ErrorBox } from "../components/ui";
 
 const ROLES: { role: Role; label: string; hint: string }[] = [
@@ -52,20 +52,32 @@ export function Login({ onSignedIn }: { onSignedIn: (s: Session) => void }) {
           ))}
         </div>
         <p className="muted small" style={{ margin: 0 }}>{hint}</p>
-        {role !== "admin" ? (
+        {DEMO ? (
+          <>
+            <p className="small" style={{ margin: 0 }}>
+              Preview with synthetic demo patients. No codes needed.
+            </p>
+            <button type="button" className="btn primary" onClick={() => onSignedIn({ role, token: "demo", name: role === "practice" ? "Demo Spine Practice" : role === "employer" ? "Demo Employer" : "Admin" })}>
+              Open the {ROLES.find((r) => r.role === role)!.label.toLowerCase()} view
+            </button>
+          </>
+        ) : null}
+        {DEMO ? null : role !== "admin" ? (
           <label className="field">
             {role === "practice" ? "Practice code" : "Employer code"}
             <input type="text" value={code} onChange={(e) => setCode(e.target.value)} autoComplete="username" required />
           </label>
         ) : null}
-        <label className="field">
+        {DEMO ? null : <label className="field">
           {role === "admin" ? "Admin password" : "Access code"}
           <input type="password" value={secret} onChange={(e) => setSecret(e.target.value)} autoComplete="current-password" required />
-        </label>
+        </label>}
         {error ? <ErrorBox message={error} /> : null}
-        <button className="btn primary" disabled={busy}>
-          {busy ? "Signing in…" : "Sign in"}
-        </button>
+        {DEMO ? null : (
+          <button className="btn primary" disabled={busy}>
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+        )}
       </form>
     </div>
   );

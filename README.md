@@ -97,3 +97,14 @@ The server is one Node process plus Postgres. A Dockerfile is included.
 * PROMIS Physical Function is stored as a raw score; the T score table and licensing are still open.
 * Out of scope by design: voice tone analysis, rewards, pre op, claims matching, wearables beyond the phone.
 * The app tracks and reminds only. It gives no diagnosis, treatment advice or risk scores.
+
+## Shareable preview (no server)
+
+A click through preview runs fully in the browser on synthetic data:
+
+```bash
+EXPO_PUBLIC_DEMO=1 npx expo export -p web --output-dir <dir>/app   # in mobile/
+VITE_DEMO=1 npx vite build --base ./ --outDir <dir>/console          # in web/
+```
+
+The patient app keeps one sample patient in the browser (`mobile/src/lib/demoBackend.ts`); the console reads a saved snapshot of the demo cohort (`web/src/demoData.json`). Voice answers need the live server, so the preview uses tapping and typing.
